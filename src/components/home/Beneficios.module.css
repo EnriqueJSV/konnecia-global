@@ -1,0 +1,90 @@
+/* Seccion principal */
+.seccion {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Estilo de beneficios */
+.contenedor {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Estilo de beneficios individual */
+.beneficio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Contenedor del icono */
+.icono {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--mint);
+  color: var(--pine);
+  border-radius: 12px;
+}
+
+/* Contenido */
+.contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Titulo */
+.titulo {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+
+/* Descripcion */
+.descripcion {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .contenedor {
+    gap: 18px;
+  }
+
+  .beneficio {
+    align-items: flex-start;
+  }
+}
+
+/* Celulares */
+@media (max-width: 730px) {
+  .contenedor {
+    grid-template-columns: 1fr;
+    width: calc(100% - 28px);
+    padding: 22px 0;
+    gap: 20px;
+  }
+
+  .beneficio {
+    align-items: center;
+  }
+
+  .beneficio::not(:last-child) {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+  }
+}
