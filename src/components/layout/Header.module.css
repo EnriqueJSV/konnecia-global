@@ -1,0 +1,153 @@
+
+/* Encabezado principal */
+.header {
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #edf0eb;
+}
+
+/* Contenedor central */
+.contenedor {
+  width: min(1180px, calc(100% - 40px));
+  height: 79px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Logotipo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logoImagen {
+  width: auto;
+  height: 54px;
+  max-width: 160px;
+  object-fit: contain;
+}
+
+/* Navegación de escritorio */
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  font-size: 12px;
+  font-weight: 720;
+  color: #51635b;
+}
+
+.navegacion a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.navegacion a:hover,
+.navegacion .enlaceActivo {
+  color: #074b39;
+}
+
+/* Botones */
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.botonExplorar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #074b39;
+  border: 1px solid #074b39;
+  color: white;
+
+  padding: 12px 18px;
+  border-radius: 11px;
+
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: background 0.18s ease;
+}
+
+.botonExplorar:hover {
+  background: #08694e;
+}
+
+/* Oculto en escritorio */
+.botonMenu {
+  display: none;
+
+  background: none;
+  border: none;
+  color: #074b39;
+
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* Diseño responsivo */
+@media (max-width: 1024px) {
+  .contenedor {
+    height: 65px;
+  }
+
+  .logoImagen {
+    width: auto;
+    height: 46px;
+  }
+
+  .botonExplorar {
+    display: none;
+  }
+
+  .botonMenu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .navegacion {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    background: white;
+    padding: 17px 22px 24px;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+    box-shadow: 0 14px 22px #102e2320;
+  }
+
+  /* Se activa al presionar el botón */
+  .navegacionAbierta {
+    display: flex;
+  }
+}
+
+@media (max-width: 490px) {
+  .contenedor {
+    width: calc(100% - 28px);
+  }
+}

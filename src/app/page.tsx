@@ -1,0 +1,14 @@
+import Header from "@/components/layout/Header";
+import Hero from "@/components/home/Hero";
+
+export default function Home(){
+  return(
+    <>
+      <Header />
+
+      <main className="w-full">
+        <Hero />
+      </main>
+    </>
+  );
+}

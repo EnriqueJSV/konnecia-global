@@ -1,0 +1,213 @@
+/* Seccion principal */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  background: #1b5947;
+}
+
+/* Imagen panoramica */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("/imagenes/terreno-2.jpg");
+  background-position: center 53%;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  transform: scale(1.04);
+}
+
+/* Degradado sobre la imagen */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(4, 34, 27, 0.88),
+    rgba(4, 34, 27, 0.65) 49%,
+    rgba(7, 59, 42, 0.15)
+  );
+}
+
+/* Contenedor central */
+.contenedor {
+  position: relative;
+  z-index: 1;
+
+  width: min(1180px, calc(100% - 40px));
+  min-height: 520px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+}
+
+/* Contenido de la portada */
+.contenido {
+  padding: 55px 0 80px;
+  max-width: 780px;
+  color: #ffffff;
+
+  animation: aparecer 0.35s ease both;
+}
+
+/* Texto introductorio */
+.etiqueta {
+  color: #c7eac5;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+/* Titulo principal */
+.titulo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(43px, 5.1vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.046em;
+  font-weight: 600;
+  margin: 18px 0 20px;
+}
+
+.titulo span {
+  color: #cdebc9;
+}
+
+/* Descripcion */
+.descripcion {
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 490px;
+  color: #e0e9e3;
+  margin-bottom: 27px;
+}
+
+/* Contenedor de botones */
+.acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Estilo de los botones */
+.botonPrincipal,
+.botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 18px;
+  border-radius: 11px;
+
+  font-size: 13px;
+  font-weight: 750;
+  line-height: normal;
+  text-decoration: none;
+
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+/* Boton de ventas */
+.botonPrincipal {
+  background: #ffffff;
+  color: var(--pine);
+  border: 1px solid #ffffff;
+}
+
+.botonPrincipal:hover {
+  background: #f1f9f5;
+  transform: translateY(-1px);
+}
+
+/* Boton de alquileres */
+.botonSecundario {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #d6e5d380;
+}
+
+.botonSecundario:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Nota inferior de la portada */
+.nota {
+  position: absolute;
+  bottom: 26px;
+  right: 0;
+
+  color: #e4f0e8;
+  font-size: 11px;
+  border-left: 2px solid #bed4bb;
+  padding-left: 13px;
+}
+
+/* Animacion de entrada */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Diseño para tabletas y celulares */
+@media (max-width: 730px) {
+  .hero,
+  .contenedor {
+    min-height: 480px;
+  }
+
+  .contenedor {
+    width: calc(100% - 28px);
+  }
+
+  .contenido {
+    padding: 40px 0 70px;
+  }
+
+  .titulo {
+    font-size: 45px;
+  }
+
+  .nota {
+    right: 0;
+    bottom: 15px;
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 490px) {
+  .titulo {
+    font-size: clamp(30px, 10vw, 41px);
+  }
+
+  .botonPrincipal,
+  .botonSecundario {
+    width: 100%;
+  }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .contenido {
+    animation: none;
+  }
+
+  .botonPrincipal,
+  .botonSecundario {
+    transition: none;
+  }
+}

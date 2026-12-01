@@ -1,0 +1,50 @@
+
+@import "tailwindcss";
+
+:root {
+  --pine: #074b39;
+  --dark: #093b31;
+  --deep: #10382f;
+  --jade: #13775b;
+
+  --mint: #e8f2ed;
+  --canvas: #f6f8f5;
+  --cream: #fdfcf9;
+
+  --line: #e1e8e2;
+  --muted: #6d7974;
+  --ink: #1d2d28;
+  --gold: #d5a66d;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografía de títulos del diseño original */
+.fuente-titulo {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.035em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #89c8b0;
+  outline-offset: 2px;
+}
